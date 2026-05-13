@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="loadData()">Load Data</button>
+
+<div id="result"></div>
+
+<script>
+function loadData(){
+
+    var xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function(){
+        if(this.readyState == 4 && this.status == 200){
+
+            var xml = this.responseXML;
+            var books = xml.getElementsByTagName("book");
+
+            var output = "";
+
+            for(var i=0; i<books.length; i++){
+                var title = books[i].getElementsByTagName("title")[0].childNodes[0].nodeValue;
+                var price = books[i].getElementsByTagName("price")[0].childNodes[0].nodeValue;
+
+                output += title + " - " + price + "<br>";
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+    };
+
+    xhttp.open("GET", "BooksServlet", true);
+    xhttp.send();
+}
+</script>
+
+</body>
+</html>

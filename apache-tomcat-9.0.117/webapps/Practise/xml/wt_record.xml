@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE college [
+
+    <!ELEMENT college (student+)>
+
+    <!ELEMENT student (rollno, name, branch, year, email, phone, address)>
+
+    <!ELEMENT rollno (#PCDATA)>
+    <!ELEMENT name (#PCDATA)>
+    <!ELEMENT branch (#PCDATA)>
+    <!ELEMENT year (#PCDATA)>
+    <!ELEMENT email (#PCDATA)>
+    <!ELEMENT phone (#PCDATA)>
+
+    <!ELEMENT address (city, state, pincode)>
+    <!ELEMENT city (#PCDATA)>
+    <!ELEMENT state (#PCDATA)>
+    <!ELEMENT pincode (#PCDATA)>
+
+    <!ATTLIST student
+        id ID #REQUIRED
+        gender (Male | Female | Other) #REQUIRED
+    >
+
+]>
+
+<college>
+
+    <student id="S101" gender="Male">
+        <rollno>101</rollno>
+        <name>Ravi Kumar</name>
+        <branch>Information Technology</branch>
+        <year>3</year>
+        <email>ravi.kumar@example.com</email>
+        <phone>9876543210</phone>
+        <address>
+            <city>Hyderabad</city>
+            <state>Telangana</state>
+            <pincode>500081</pincode>
+        </address>
+    </student>
+
+    <student id="S102" gender="Female">
+        <rollno>102</rollno>
+        <name>Priya Sharma</name>
+        <branch>Computer Science</branch>
+        <year>2</year>
+        <email>priya.sharma@example.com</email>
+        <phone>9123456780</phone>
+        <address>
+            <city>Warangal</city>
+            <state>Telangana</state>
+            <pincode>506002</pincode>
+        </address>
+    </student>
+
+    <student id="S103" gender="Male">
+        <rollno>103</rollno>
+        <name>Arjun Reddy</name>
+        <branch>Electronics and Communication</branch>
+        <year>4</year>
+        <email>arjun.reddy@example.com</email>
+        <phone>9988776655</phone>
+        <address>
+            <city>Vijayawada</city>
+            <state>Andhra Pradesh</state>
+            <pincode>520010</pincode>
+        </address>
+    </student>
+
+</college>

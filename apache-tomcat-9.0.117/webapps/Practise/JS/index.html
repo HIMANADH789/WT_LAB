@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+input { margin:5px; }
+.error { color:red; }
+</style>
+</head>
+
+<body>
+
+<form onsubmit="return validate()">
+    Name: <input type="text" id="name"><br>
+    Email: <input type="text" id="email"><br>
+    Password: <input type="password" id="pass"><br>
+    <input type="submit">
+</form>
+
+<p id="error" class="error"></p>
+
+<script>
+function validate(){
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+
+    if(name == ""){
+        document.getElementById("error").innerHTML = "Name required";
+        return false;
+    }
+
+    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!pattern.test(email)){
+        document.getElementById("error").innerHTML = "Invalid email";
+        return false;
+    }
+
+    if(pass.length < 6){
+        document.getElementById("error").innerHTML = "Password too short";
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

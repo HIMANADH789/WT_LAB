@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<books>
+    <book>
+        <title>Java</title>
+        <author>James</author>
+        <price>500</price>
+    </book>
+
+    <book>
+        <title>Web Tech</title>
+        <author>ABC</author>
+        <price>300</price>
+    </book>
+</books>

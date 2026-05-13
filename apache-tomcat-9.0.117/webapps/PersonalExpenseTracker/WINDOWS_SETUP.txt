@@ -1,0 +1,50 @@
+WINDOWS TOMCAT SETUP (NO MAVEN)
+================================
+
+1) Copy this folder:
+   PersonalExpenseTracker
+
+   into:
+   C:\apache-tomcat-8.5.100\webapps\
+
+2) Put MySQL JDBC jar in EITHER:
+   - C:\apache-tomcat-8.5.100\lib\
+   OR
+   - C:\apache-tomcat-8.5.100\webapps\PersonalExpenseTracker\WEB-INF\lib\
+
+   Example jar:
+   mysql-connector-j-8.4.0.jar
+
+3) Open CMD and set Tomcat path:
+
+   set "CATALINA_HOME=C:\Program Files\Apache Software Foundation\Tomcat 8.0"
+
+4) Compile servlet classes:
+
+   cd C:\apache-tomcat-8.5.100\webapps\PersonalExpenseTracker
+   compile.bat
+
+5) Create database and tables:
+
+   mysql -u root -p < sql\schema.sql
+
+6) If DB username/password differ from root/root, edit:
+
+   src\com\expense\util\DBConnection.java
+
+   Then run compile.bat again.
+
+7) Start Tomcat:
+
+   cd C:\apache-tomcat-8.5.100\bin
+   startup.bat
+
+8) Open app:
+
+   http://localhost:8080/PersonalExpenseTracker/
+
+
+STOP TOMCAT
+-----------
+cd C:\apache-tomcat-8.5.100\bin
+shutdown.bat
